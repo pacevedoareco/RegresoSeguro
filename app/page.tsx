@@ -70,7 +70,7 @@ export default function HomePage() {
         <div className="max-w-xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <img src="/icon.svg" alt="Regreso Seguro logo" className="w-8 h-8" />
-            <span className="font-extrabold text-gray-900 tracking-tight text-lg">
+            <span className="font-extrabold text-gray-900 tracking-tight text-base">
               Regreso<span className="text-blue-600">Seguro</span>
             </span>
           </div>
