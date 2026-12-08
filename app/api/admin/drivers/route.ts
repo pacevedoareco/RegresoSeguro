@@ -130,7 +130,7 @@ export async function POST(request: NextRequest) {
 
   const parsed = promoteDriverSchema.safeParse(body);
   if (!parsed.success) {
-    const message = parsed.error.errors[0]?.message ?? "Datos inválidos.";
+    const message = parsed.error.issues[0]?.message ?? "Datos inválidos.";
     return NextResponse.json(
       { code: "VALIDATION_ERROR", message },
       { status: 400 }
@@ -234,7 +234,7 @@ export async function PATCH(request: NextRequest) {
 
   const parsed = updateDriverSchema.safeParse(body);
   if (!parsed.success) {
-    const message = parsed.error.errors[0]?.message ?? "Datos inválidos.";
+    const message = parsed.error.issues[0]?.message ?? "Datos inválidos.";
     return NextResponse.json(
       { code: "VALIDATION_ERROR", message },
       { status: 400 }

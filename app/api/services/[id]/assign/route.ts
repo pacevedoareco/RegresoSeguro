@@ -39,7 +39,7 @@ export async function POST(
 
   const parsed = assignSchema.safeParse(body);
   if (!parsed.success) {
-    const message = parsed.error.errors[0]?.message ?? "Datos inválidos.";
+    const message = parsed.error.issues[0]?.message ?? "Datos inválidos.";
     return NextResponse.json(
       { code: "VALIDATION_ERROR", message },
       { status: 400 }

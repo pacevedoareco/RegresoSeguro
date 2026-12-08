@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
 
   const parsed = estimateSchema.safeParse(body);
   if (!parsed.success) {
-    const message = parsed.error.errors[0]?.message ?? "Coordenadas inválidas.";
+    const message = parsed.error.issues[0]?.message ?? "Coordenadas inválidas.";
     return NextResponse.json(
       { code: "VALIDATION_ERROR", message },
       { status: 400 }

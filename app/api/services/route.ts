@@ -21,7 +21,7 @@ const createServiceSchema = z.object({
   destination_lng: z.number().min(-180).max(180),
   // HU-12: payment method chosen at request time (PD-026)
   payment_method: z
-    .enum(PAYMENT_METHOD_VALUES, { errorMap: () => ({ message: "Medio de pago inválido" }) })
+    .enum(PAYMENT_METHOD_VALUES, { error: "Medio de pago inválido" })
     .default("cash"),
 });
 
@@ -95,7 +95,7 @@ export async function POST(request: NextRequest) {
 
   const parsed = createServiceSchema.safeParse(body);
   if (!parsed.success) {
-    const message = parsed.error.errors[0]?.message ?? "Datos inválidos.";
+    const message = parsed.error.issues[0]?.message ?? "Datos inválidos.";
     return NextResponse.json(
       { code: "VALIDATION_ERROR", message },
       { status: 400 }
